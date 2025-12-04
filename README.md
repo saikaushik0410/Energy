@@ -1,22 +1,22 @@
-# Energy Demand – Robust Time-Series Forecast
+# Scenario 2 – Energy Demand Robust Forecasting
 
-Real-world hourly energy demand forecasting with sensor noise, spikes,
-and drops. This project demonstrates:
+This project demonstrates how robust preprocessing improves
+time-series forecasting under noisy sensor readings.
 
-- Raw vs cleaned signal visualization
-- Robust outlier handling:
-  - Winsorization
-  - Z-score flags
-  - Rolling median smoothing
+Dataset:
+- Reduced from the UCI Electricity Load dataset
+- One high-variance sensor
+- 20,000 15-minute samples
+
+Pipeline:
+- Z-score outlier detection
+- Winsorization of extreme spikes
+- Rolling median smoothing
 - ARIMA forecasting
-- Rolling walk-forward validation
-- Stability comparison before vs after cleaning
+- Raw vs Cleaned MAE comparison
 
-Live interactive demo via Streamlit.
+Run locally:
 
-## Run Locally
-
-```bash
 pip install -r requirements.txt
 python run_lab.py
 streamlit run app.py
